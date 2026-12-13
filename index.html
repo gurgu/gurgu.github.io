@@ -49,35 +49,37 @@
       position: relative;
     }
 
-    /* Fullscreen Logo Background (blends pure black seamlessly, positioned cleanly above cards) */
+ /* Fixed Logo centered precisely in the upper red-marked zone */
     .bg-logo-wallpaper {
-position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
+      position: fixed;
+      top: 64px; /* Just below the sticky header */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 720px;
+      height: 260px;
       background-image: url('logo_GRG.png');
-      background-position: center 50px;
+      background-position: center center;
       background-repeat: no-repeat;
-      background-size: min(88vw, 820px);
+      background-size: min(88vw, 640px);
       mix-blend-mode: screen;
-      opacity: 0.65;
+      opacity: 1;
       pointer-events: none;
-      z-index: -2;
+      z-index: 0;
     }
 
     .ambient-glow {
-      position: absolute;
+      position: fixed;
       top: 40px;
       left: 50%;
       transform: translateX(-50%);
       width: 720px;
-      height: 360px;
+      height: 300px;
       background: radial-gradient(circle, rgba(57, 255, 20, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
       filter: blur(60px);
       pointer-events: none;
       z-index: 0;
     }
-
     /* Navigation Bar */
     header {
       position: sticky;
