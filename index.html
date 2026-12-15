@@ -3,8 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GVRGV | Beats, Remixes & Music Production</title>
-  <link rel="icon" type="image/png" href="logo_GRG_perfil.png" />
+  <title>GVRGV | Beats, Remixes &amp; Music Production</title>
+  <meta name="description" content="GVRGV — beats, remixes and music production. Listen to the latest tracks, license beats on BeatStars, or DM for custom beats and collabs." />
+  <meta name="author" content="GVRGV" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://gurgu.github.io/" />
+
+  <!-- Social sharing preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GVRGV" />
+  <meta property="og:title" content="GVRGV | Beats, Remixes &amp; Music Production" />
+  <meta property="og:description" content="Listen to the latest GVRGV beats and remixes, license tracks on BeatStars, or DM for custom production." />
+  <meta property="og:url" content="https://gurgu.github.io/" />
+  <meta property="og:image" content="https://gurgu.github.io/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GVRGV — Beats, Remixes and Music Production" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GVRGV | Beats, Remixes &amp; Music Production" />
+  <meta name="twitter:description" content="Listen to the latest GVRGV beats and remixes, license tracks on BeatStars, or DM for custom production." />
+  <meta name="twitter:image" content="https://gurgu.github.io/og-image.jpg" />
+
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preload" as="image" href="logo_GVRGV.webp" type="image/webp" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "GVRGV",
+    "url": "https://gurgu.github.io/",
+    "logo": "https://gurgu.github.io/logo_GVRGV_perfil.webp",
+    "sameAs": [
+      "https://www.beatstars.com/gvrgv",
+      "https://soundcloud.com/gurgu90",
+      "https://www.youtube.com/@GVRGV00",
+      "https://www.instagram.com/gvrgv00/",
+      "https://www.tiktok.com/@grgprod"
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Space Grotesk (Display) & Inter (Clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,7 +98,7 @@
       width: 100%;
       max-width: 720px;
       height: 260px;
-      background-image: url('logo_GRG.png');
+      background-image: url('logo_GVRGV.webp');
       background-position: center center;
       background-repeat: no-repeat;
       background-size: min(88vw, 640px);
@@ -157,7 +197,7 @@
       z-index: 2;
       max-width: 1040px;
       margin: 0 auto;
-      padding: clamp(19rem, 38vw, 25rem) 1.5rem 4rem;
+      padding: clamp(15.5rem, 32vw, 21rem) 1.5rem 4rem;
     }
 
     /* Unified Creative Hub (Bento Grid) */
@@ -439,16 +479,83 @@
     }
 
     /* Scroll Reveal Animations */
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transform: translateY(22px);
       transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
                   transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .reveal.visible {
+    .js .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    /* Hero copy */
+    .hero-copy {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-copy h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+    .hero-copy h1 .neon { color: var(--neon); text-shadow: 0 0 22px var(--neon-glow); }
+    .hero-copy p { color: var(--text-muted); font-size: 1rem; max-width: 620px; margin: 0 auto 1.4rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.9rem 1.45rem; border-radius: var(--radius-md);
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: var(--transition);
+    }
+    .hero-btn-primary { background: var(--neon); color: #050505; box-shadow: 0 0 22px rgba(57,255,20,0.35); }
+    .hero-btn-ghost { color: var(--text-main); border: 1px solid var(--border-subtle); background: rgba(15,15,15,0.85); }
+    .hero-btn:hover { transform: translateY(-2px); }
+    .hero-btn-ghost:hover { border-color: var(--border-neon); color: var(--neon); }
+
+    /* Custom production card */
+    .card-custom { grid-column: span 12; padding: 2rem; }
+    .card-custom h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 0.55rem; }
+    .card-custom > p { color: var(--text-muted); max-width: 640px; margin-bottom: 1.4rem; }
+    .custom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .custom-item { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; background: rgba(255,255,255,0.03); }
+    .custom-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 0.35rem; color: var(--neon); }
+    .custom-item p { color: var(--text-muted); font-size: 0.88rem; }
+    .custom-cta { align-self: flex-start; }
+
+    /* Keyboard focus + skip link */
+    a:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: 1rem; top: -100px; z-index: 100;
+      background: var(--neon); color: #050505; font-weight: 700;
+      padding: 0.7rem 1rem; border-radius: 0 0 12px 12px; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    ::selection { background: var(--neon); color: #050505; }
+
+    @media (hover: none) {
+      .bento-card:hover { transform: none; }
+    }
+    @media (max-width: 760px) {
+      .custom-grid { grid-template-columns: 1fr; }
+      .hero-actions .hero-btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
     }
 
     /* Responsive Breakpoints */
@@ -465,7 +572,7 @@
       }
 
       main {
-        padding-top: 52vw;
+        padding-top: 46vw;
       }
 
       .card-beatstars {
@@ -487,6 +594,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Fullscreen Logo Wallpaper -->
   <div class="bg-logo-wallpaper" aria-hidden="true"></div>
@@ -495,20 +603,60 @@
   <!-- Minimalist Sticky Header -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand-pill">
-        <img src="logo_GRG_perfil.png" alt="GVRGV Icon" />
+      <a href="./" class="brand-pill" aria-label="GVRGV — home">
+        <img src="logo_GVRGV_perfil.webp" width="256" height="256" decoding="async" alt="" />
         <span>GVRGV</span>
       </a>
       <div class="status-badge">
         <span class="status-dot"></span>
-        <span>New Beats Available</span>
+        <span>Beats &amp; Custom Production</span>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- All-In-One Hub: Store + Social Links + Embedded SoundCloud -->
+  <main id="main">
+
+    <section class="hero-copy reveal" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="sr-only">GVRGV — Beats, remixes &amp; music production</h1>
+      <p><strong>GVRGV</strong> — untamed beats for artists who want a sound of their own. Listen below, license instantly on BeatStars, or DM for a custom beat.</p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="#listen">▶ Listen now</a>
+        <a class="hero-btn hero-btn-ghost" href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer">Browse Beat Catalog ↗</a>
+      </div>
+    </section>
+
+    <!-- All-In-One Hub: Player + Store + Social Links -->
     <section class="hub-grid" aria-label="GVRGV Links and Music">
+
+      <!-- 1. Embedded SoundCloud Stream (Listen Directly On-Site) -->
+      <div class="card-player reveal" id="listen">
+        <div class="player-header">
+          <div class="player-title-group">
+            <img src="logo_GVRGV_perfil.webp" width="256" height="256" loading="lazy" decoding="async" alt="" class="player-avatar" />
+            <div>
+              <h3>Stream Latest Beats &amp; Remixes</h3>
+              <p>Latest beats &amp; remixes — press play, no redirect needed</p>
+            </div>
+          </div>
+          <div class="equalizer" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="soundcloud-wrapper">
+          <iframe
+            height="320" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            scrolling="no"
+            allow="autoplay"
+            title="GVRGV SoundCloud Player"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gurgu90&color=%2339ff14&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+        </div>
+      </div>
+
 
       <!-- 1. BeatStars Primary Store Card -->
       <a href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer" class="bento-card card-beatstars reveal">
@@ -610,35 +758,27 @@
         <p class="desc">Beat-making cookups, viral remixes &amp; previews.</p>
       </a>
 
-      <!-- 6. Embedded SoundCloud Stream (Listen Directly On-Site) -->
-      <div class="card-player reveal">
-        <div class="player-header">
-          <div class="player-title-group">
-            <img src="logo_GRG_perfil.png" alt="GVRGV SoundCloud" class="player-avatar" />
-            <div>
-              <h3>Stream Latest Beats &amp; Remixes</h3>
-              <p>Listen directly below — no external redirect required</p>
-            </div>
+      <!-- 7. Custom production / contact -->
+      <section class="bento-card card-custom reveal" aria-labelledby="custom-title">
+        <span class="tag-pill">Custom Work</span>
+        <h2 id="custom-title">Need a beat made for you?</h2>
+        <p>Send me the vibe, a couple of reference tracks and what the song is for. I’ll tell you honestly if I’m the right producer for it before we talk numbers.</p>
+        <div class="custom-grid">
+          <div class="custom-item">
+            <h3>Custom beats</h3>
+            <p>Built around your voice, flow and references — not a recycled loop from the catalog.</p>
           </div>
-          <div class="equalizer" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+          <div class="custom-item">
+            <h3>Remixes &amp; flips</h3>
+            <p>Bootlegs, flips and reworks with the GVRGV sound, ready for socials or live sets.</p>
+          </div>
+          <div class="custom-item">
+            <h3>Stems &amp; licensing</h3>
+            <p>WAV + trackout stems and clear licensing options for releases and shows.</p>
           </div>
         </div>
-
-        <div class="soundcloud-wrapper">
-          <iframe
-            height="360"
-            scrolling="no"
-            allow="autoplay"
-            title="GVRGV SoundCloud Player"
-            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gurgu90&color=%2339ff14&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
-          </iframe>
-        </div>
-      </div>
-
+        <a class="cta-btn custom-cta" href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer">DM @gvrgv00 on Instagram ↗</a>
+      </section>
     </section>
   </main>
 
@@ -667,11 +807,15 @@
       rootMargin: '0px 0px -30px 0px'
     });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
 
     // Interactive Neon Spotlight Follow Effect on Cards
     const cards = document.querySelectorAll('.bento-card');
-    cards.forEach(card => {
+    if (window.matchMedia('(pointer: fine)').matches) cards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
