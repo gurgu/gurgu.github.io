@@ -7,7 +7,7 @@
   <meta name="description" content="GVRGV — beats, remixes and music production. Download the free Guitar Sample Pack Vol. 1, listen to the latest tracks, license beats on BeatStars, or DM for custom beats and collabs." />
   <meta name="author" content="GVRGV" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#141415" />
   <link rel="canonical" href="https://gurgu.github.io/" />
 
   <!-- Social sharing preview -->
@@ -28,7 +28,6 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preload" as="image" href="logo_GVRGV.webp" type="image/webp" />
-  <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,640 +45,381 @@
   }
   </script>
 
-  <!-- Google Fonts: Space Grotesk (Display) & Inter (Clean UI) -->
+  <!-- Space Grotesk (headings), Inter (text), JetBrains Mono (BPM, keys, handles) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-base: #000000;
-      --bg-surface: rgba(12, 12, 12, 0.85);
-      --bg-card: rgba(15, 15, 15, 0.85);
-      --bg-card-hover: rgba(24, 24, 24, 0.95);
-      --neon: #39ff14;
-      --neon-dim: rgba(57, 255, 20, 0.14);
-      --neon-glow: rgba(57, 255, 20, 0.45);
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --border-neon: rgba(57, 255, 20, 0.5);
-      --text-main: #f5f5f5;
-      --text-muted: #a3a3a3;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      /* Graphite ramp */
+      --bg: #141415;
+      --card: #19191b;
+      --raised: #232325;
+      --line: rgba(237, 237, 237, 0.08);
+      --line-strong: rgba(237, 237, 237, 0.16);
+      --text: #ededed;
+      --text-2: #a1a1a6;
+      --text-3: #85858b;
+      /* Brand green, used like a single LED */
+      --accent: #39ff14;
+      --accent-hover: #5cff3d;
+      --on-accent: #0b0f0a;
+
+      --font-head: 'Space Grotesk', 'Inter', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --r-btn: 10px;
+      --r-card: 16px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
       line-height: 1.5;
-      overflow-x: hidden;
-      min-height: 100vh;
-      position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
- /* Fixed Logo centered precisely in the upper red-marked zone */
-    .bg-logo-wallpaper {
-      position: fixed;
-      top: 64px; /* Just below the sticky header */
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 720px;
-      height: 260px;
-      background-image: url('logo_GVRGV.webp');
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-size: min(88vw, 640px);
-      mix-blend-mode: screen;
-      opacity: 1;
-      pointer-events: none;
-      z-index: 0;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    .ambient-glow {
-      position: fixed;
-      top: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 720px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(57, 255, 20, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
-      filter: blur(60px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    /* Navigation Bar */
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .icon { width: 18px; height: 18px; flex: none; }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(0, 0, 0, 0.72);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 10;
+      background: rgba(20, 20, 21, 0.92);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-container {
+    .nav {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      height: 64px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .brand-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-main);
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .brand span { font-family: var(--font-head); font-weight: 500; font-size: 17px; letter-spacing: 0.04em; }
 
-    .brand-pill img {
-      width: 36px;
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border-neon);
-      box-shadow: 0 0 12px rgba(57, 255, 20, 0.25);
-    }
-
-    .brand-pill span {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 1.05rem;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
+      padding: 0 12px;
+      border-radius: var(--r-btn);
+      color: var(--text-2);
+      font-size: 14px;
       font-weight: 500;
-      color: var(--neon);
-      background: var(--neon-dim);
-      border: 1px solid rgba(57, 255, 20, 0.28);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
     }
+    .nav-link:hover { color: var(--text); background: var(--raised); }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      background-color: var(--neon);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--neon);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    /* Main Container — Starts cleanly below the logo so nothing covers it */
     main {
-      position: relative;
-      z-index: 2;
       max-width: 1040px;
       margin: 0 auto;
-      padding: clamp(15.5rem, 32vw, 21rem) 1.5rem 4rem;
+      padding: 0 24px 64px;
     }
 
-    /* Unified Creative Hub (Bento Grid) */
-    .hub-grid {
+    /* Hero */
+    .hero {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.15rem;
-    }
-
-    /* Card Base Styles */
-    .bento-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      text-decoration: none;
-      color: var(--text-main);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    .bento-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(57, 255, 20, 0.12),
-        transparent 40%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    .bento-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-neon);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.9), 0 0 22px -5px rgba(57, 255, 20, 0.22);
-    }
-
-    .bento-card:hover::before {
-      opacity: 1;
-    }
-
-    /* Featured BeatStars Store Card */
-    .card-beatstars {
-      grid-column: span 12;
-      background: linear-gradient(135deg, rgba(17, 26, 15, 0.9) 0%, rgba(10, 10, 10, 0.88) 65%, rgba(18, 28, 16, 0.9) 100%);
-      border: 1px solid rgba(57, 255, 20, 0.45);
-      padding: 2rem;
-      flex-direction: row;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 1.5rem;
+      gap: 48px;
+      padding: 96px 0 80px;
     }
 
-    .beatstars-content {
-      flex: 1;
-    }
-
-    .tag-pill {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #050505;
-      background: var(--neon);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      margin-bottom: 0.85rem;
-    }
-
-    .card-beatstars h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-      margin-bottom: 0.5rem;
-    }
-
-    .card-beatstars p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 520px;
-    }
-
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--neon);
-      color: #050505;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.95rem 1.6rem;
-      border-radius: var(--radius-md);
-      white-space: nowrap;
-      box-shadow: 0 0 22px rgba(57, 255, 20, 0.35);
-      transition: var(--transition);
-    }
-
-    .card-beatstars:hover .cta-btn {
-      box-shadow: 0 0 32px rgba(57, 255, 20, 0.65);
-      transform: scale(1.03);
-    }
-
-    /* Free sample pack card */
-    .card-samplepack {
-      grid-column: span 12;
-      background: linear-gradient(135deg, rgba(20, 32, 14, 0.92) 0%, rgba(10, 10, 10, 0.9) 60%, rgba(14, 24, 12, 0.92) 100%);
-      border: 1px solid rgba(57, 255, 20, 0.55);
-      padding: 2rem;
-    }
-    .card-samplepack h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-      margin-bottom: 0.5rem;
-    }
-    .card-samplepack > p { color: var(--text-muted); font-size: 0.95rem; max-width: 640px; margin-bottom: 1.1rem; }
-    .pack-features { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
-    .pack-features span {
-      font-size: 0.8rem; font-weight: 600; color: var(--neon);
-      background: var(--neon-dim); border: 1px solid rgba(57, 255, 20, 0.3);
-      padding: 0.3rem 0.75rem; border-radius: 999px;
-    }
-    .pack-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
-    .pack-watch {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      color: var(--text-main); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem;
-      padding: 0.95rem 1.4rem; border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.04);
-      text-decoration: none; transition: var(--transition);
-    }
-    .pack-watch:hover { border-color: var(--border-neon); color: var(--neon); }
-    .pack-terms { margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); }
-    @media (max-width: 640px) {
-      .card-samplepack { padding: 1.5rem; }
-      .pack-actions .cta-btn, .pack-actions .pack-watch { width: 100%; justify-content: center; }
-    }
-
-    /* Social Cards */
-    .card-social {
-      grid-column: span 3;
-      min-height: 168px;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      display: grid;
-      place-items: center;
-      color: var(--neon);
-      transition: var(--transition);
-    }
-
-    .bento-card:hover .icon-box {
-      background: var(--neon);
-      color: #050505;
-      border-color: var(--neon);
-      box-shadow: 0 0 16px var(--neon-glow);
-    }
-
-    .arrow-icon {
-      color: var(--text-muted);
-      transition: var(--transition);
-    }
-
-    .bento-card:hover .arrow-icon {
-      color: var(--neon);
-      transform: translate(3px, -3px);
-    }
-
-    .card-social h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .card-social .handle {
-      font-size: 0.85rem;
-      color: var(--neon);
+    .hero h1 {
+      font-family: var(--font-head);
       font-weight: 500;
-      margin-bottom: 0.35rem;
+      font-size: clamp(36px, 4.6vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
     }
 
-    .card-social .desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .hero p {
+      color: var(--text-2);
+      font-size: 18px;
+      line-height: 28px;
+      max-width: 36rem;
+      margin-bottom: 32px;
     }
 
-    /* Embedded SoundCloud Player Card */
-    .card-player {
-      grid-column: span 12;
-      background: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-    }
-
-    .player-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .player-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .player-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--border-neon);
-    }
-
-    .player-title-group h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-    }
-
-    .player-title-group p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Animated Equalizer Bars */
-    .equalizer {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 18px;
-      padding: 0 6px;
-    }
-
-    .equalizer span {
-      width: 3px;
-      background: var(--neon);
-      border-radius: 2px;
-      animation: eq 1.1s ease-in-out infinite;
-    }
-
-    .equalizer span:nth-child(1) { height: 8px; animation-delay: 0.1s; }
-    .equalizer span:nth-child(2) { height: 16px; animation-delay: 0.3s; }
-    .equalizer span:nth-child(3) { height: 11px; animation-delay: 0.5s; }
-    .equalizer span:nth-child(4) { height: 18px; animation-delay: 0.2s; }
-
-    @keyframes eq {
-      0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1); }
-    }
-
-    .soundcloud-wrapper {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: #0a0a0a;
-    }
-
-    .soundcloud-wrapper iframe {
+    .hero-logo {
       display: block;
       width: 100%;
-      border: none;
+      height: auto;
+      aspect-ratio: 1200 / 300;
+      object-fit: cover;
+      object-position: center;
+      mix-blend-mode: screen;
     }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 20px;
+      border-radius: var(--r-btn);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 100ms var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--raised);
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .btn-secondary:hover { border-color: var(--line-strong); background: #2a2a2d; }
+
+    /* Sections */
+    .stack { display: grid; gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: 32px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 13px;
+      color: var(--text-3);
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-family: var(--font-head);
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .card .lead { color: var(--text-2); max-width: 40rem; }
+
+    /* Player */
+    .player { padding: 24px; }
+    .player-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .player-head img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+    .player-head h2 { font-size: 18px; margin: 0; line-height: 1.3; }
+    .player-head p { font-size: 12px; color: var(--text-3); }
+    .soundcloud-wrapper { border-radius: 8px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+    .soundcloud-wrapper iframe { display: block; width: 100%; border: 0; }
+
+    /* Store */
+    .store { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+
+    /* Sample pack */
+    .pack-specs { font-size: 13px; color: var(--text-2); margin-top: 16px; }
+    .pack-specs span + span::before { content: "·"; margin: 0 8px; color: var(--text-3); }
+
+    .tracks {
+      list-style: none;
+      margin: 24px 0 32px;
+      border-top: 1px solid var(--line);
+      max-width: 560px;
+    }
+    .tracks li {
+      display: grid;
+      grid-template-columns: 24px 1fr 72px 48px;
+      align-items: center;
+      gap: 12px;
+      height: 40px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .tracks .n, .tracks .bpm, .tracks .key { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-3); }
+    .tracks .bpm, .tracks .key { text-align: right; color: var(--text-2); }
+    .tracks .key { color: var(--accent); }
+
+    .terms { margin-top: 20px; font-size: 13px; color: var(--text-3); max-width: 40rem; }
+
+    /* Social links */
+    .socials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .social {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .social:hover { background: var(--raised); border-color: var(--line-strong); }
+    .social-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; color: var(--text-3); }
+    .social-top .brand-icon { width: 18px; height: 18px; color: var(--text-2); transition: color 150ms var(--ease); }
+    .social:hover .brand-icon { color: var(--accent); }
+    .social h3 { font-size: 15px; font-weight: 500; }
+    .social .handle { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+    .social .desc { font-size: 13px; color: var(--text-2); margin-top: 8px; }
+
+    /* Custom work */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+    .services div { padding: 20px 24px 0 0; }
+    .services div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+    .services h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .services p { font-size: 14px; color: var(--text-2); }
 
     /* Footer */
     footer {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 1.5rem 1.5rem 2.5rem;
-      border-top: 1px solid var(--border-subtle);
+      padding: 24px 24px 40px;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-3);
     }
+    footer a { color: var(--text-2); transition: color 150ms var(--ease); }
+    footer a:hover { color: var(--accent); }
 
-    footer a {
-      color: var(--neon);
-      text-decoration: none;
-    }
+    /* Entrance: one short fade and rise */
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .hero-text, .stack { animation: rise 500ms var(--ease) both; }
+    .stack { animation-delay: 120ms; }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Scroll Reveal Animations */
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .js .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-    /* Hero copy */
-    .hero-copy {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 2rem;
-      position: relative;
-      z-index: 2;
-    }
-    .hero-copy h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.9rem, 5vw, 3.2rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
-    }
-    .hero-copy h1 .neon { color: var(--neon); text-shadow: 0 0 22px var(--neon-glow); }
-    .hero-copy p { color: var(--text-muted); font-size: 1rem; max-width: 620px; margin: 0 auto 1.4rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
-    .hero-btn {
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      padding: 0.9rem 1.45rem; border-radius: var(--radius-md);
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem;
-      text-decoration: none; transition: var(--transition);
-    }
-    .hero-btn-primary { background: var(--neon); color: #050505; box-shadow: 0 0 22px rgba(57,255,20,0.35); }
-    .hero-btn-ghost { color: var(--text-main); border: 1px solid var(--border-subtle); background: rgba(15,15,15,0.85); }
-    .hero-btn:hover { transform: translateY(-2px); }
-    .hero-btn-ghost:hover { border-color: var(--border-neon); color: var(--neon); }
-
-    /* Custom production card */
-    .card-custom { grid-column: span 12; padding: 2rem; }
-    .card-custom h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 0.55rem; }
-    .card-custom > p { color: var(--text-muted); max-width: 640px; margin-bottom: 1.4rem; }
-    .custom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
-    .custom-item { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; background: rgba(255,255,255,0.03); }
-    .custom-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 0.35rem; color: var(--neon); }
-    .custom-item p { color: var(--text-muted); font-size: 0.88rem; }
-    .custom-cta { align-self: flex-start; }
-
-    /* Keyboard focus + skip link */
-    a:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+    /* Accessibility */
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .skip-link {
-      position: absolute; left: 1rem; top: -100px; z-index: 100;
-      background: var(--neon); color: #050505; font-weight: 700;
-      padding: 0.7rem 1rem; border-radius: 0 0 12px 12px; text-decoration: none;
+      position: absolute; left: 16px; top: -100px; z-index: 100;
+      background: var(--accent); color: var(--on-accent); font-weight: 500;
+      padding: 12px 16px; border-radius: 0 0 8px 8px;
     }
     .skip-link:focus { top: 0; }
-    ::selection { background: var(--neon); color: #050505; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
 
-    @media (hover: none) {
-      .bento-card:hover { transform: none; }
-    }
-    @media (max-width: 760px) {
-      .custom-grid { grid-template-columns: 1fr; }
-      .hero-actions .hero-btn { width: 100%; justify-content: center; }
-    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
-    /* Responsive Breakpoints */
     @media (max-width: 900px) {
-      .card-social {
-        grid-column: span 6;
-      }
+      .socials { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 640px) {
-      .bg-logo-wallpaper {
-        background-position: center 75px;
-        background-size: 90vw;
-      }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 48px; }
+      .hero-visual { order: -1; }
+      .hero p { font-size: 16px; line-height: 24px; }
+      .actions .btn { flex: 1 1 100%; }
+      .card { padding: 24px; }
+      .player { padding: 16px; }
+      .store { flex-direction: column; align-items: stretch; }
+      .services { grid-template-columns: 1fr; }
+      .services div, .services div + div { padding: 16px 0; border-left: 0; }
+      .services div + div { border-top: 1px solid var(--line); }
+      .card > .btn, .card .actions .btn { width: 100%; }
+    }
 
-      main {
-        padding-top: 46vw;
-      }
-
-      .card-beatstars {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 1.5rem;
-      }
-
-      .cta-btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .card-social {
-        grid-column: span 12;
-        min-height: auto;
-      }
+    @media (max-width: 480px) {
+      .nav { padding: 0 16px; }
+      main { padding: 0 16px 48px; }
+      footer { padding: 24px 16px 32px; }
+      .socials { grid-template-columns: 1fr; }
+      .tracks li { grid-template-columns: 20px 1fr 64px 40px; gap: 8px; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Fullscreen Logo Wallpaper -->
-  <div class="bg-logo-wallpaper" aria-hidden="true"></div>
-  <div class="ambient-glow" aria-hidden="true"></div>
+  <!-- Icon sprite (lucide, 1.5 stroke) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    </defs>
+  </svg>
 
-  <!-- Minimalist Sticky Header -->
   <header>
-    <div class="nav-container">
-      <a href="./" class="brand-pill" aria-label="GVRGV — home">
+    <div class="nav">
+      <a href="./" class="brand" aria-label="GVRGV — home">
         <img src="logo_GVRGV_perfil.webp" width="256" height="256" decoding="async" alt="" />
         <span>GVRGV</span>
       </a>
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        <span>Beats &amp; Custom Production</span>
-      </div>
+      <a class="nav-link" href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer">
+        Beat store
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero-copy reveal" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="sr-only">GVRGV — Beats, remixes &amp; music production</h1>
-      <p><strong>GVRGV</strong> — untamed beats for artists who want a sound of their own. Listen below, license instantly on BeatStars, or DM for a custom beat.</p>
-      <div class="hero-actions">
-        <a class="hero-btn hero-btn-primary" href="#listen">▶ Listen now</a>
-        <a class="hero-btn hero-btn-ghost" href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer">Browse Beat Catalog ↗</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Untamed beats for artists who want a sound of their own</h1>
+        <p>Beats, remixes and custom production by GVRGV. Listen below, license on BeatStars or DM for a beat made for you.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#listen">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            Listen now
+          </a>
+          <a class="btn btn-secondary" href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer">
+            License on BeatStars
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-logo" src="logo_GVRGV.webp" width="1200" height="1200" decoding="async" alt="GVRGV logo" />
       </div>
     </section>
 
-    <!-- All-In-One Hub: Player + Store + Social Links -->
-    <section class="hub-grid" aria-label="GVRGV Links and Music">
+    <div class="stack">
 
-      <!-- 1. Embedded SoundCloud Stream (Listen Directly On-Site) -->
-      <div class="card-player reveal" id="listen">
-        <div class="player-header">
-          <div class="player-title-group">
-            <img src="logo_GVRGV_perfil.webp" width="256" height="256" loading="lazy" decoding="async" alt="" class="player-avatar" />
-            <div>
-              <h3>Stream Latest Beats &amp; Remixes</h3>
-              <p>Latest beats &amp; remixes — press play, no redirect needed</p>
-            </div>
-          </div>
-          <div class="equalizer" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+      <!-- SoundCloud player -->
+      <section class="card player" id="listen" aria-labelledby="listen-title">
+        <div class="player-head">
+          <img src="logo_GVRGV_perfil.webp" width="256" height="256" loading="lazy" decoding="async" alt="" />
+          <div>
+            <h2 id="listen-title">Latest beats and remixes</h2>
+            <p class="mono">soundcloud.com/gurgu90</p>
           </div>
         </div>
-
         <div class="soundcloud-wrapper">
           <iframe
             height="320" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
@@ -689,205 +429,127 @@
             src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gurgu90&color=%2339ff14&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
           </iframe>
         </div>
-      </div>
+      </section>
 
-
-      <!-- 1. BeatStars Primary Store Card -->
-      <a href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer" class="bento-card card-beatstars reveal">
-        <div class="beatstars-content">
-          <span class="tag-pill">Official Beat Store</span>
-          <h2>License Untamed Beats on BeatStars</h2>
-          <p>
-            Instant digital delivery, WAV + Trackout stems, and flexible licensing options ready for Spotify, Apple Music, and live shows.
-          </p>
+      <!-- BeatStars store -->
+      <section class="card store" aria-labelledby="store-title">
+        <div>
+          <span class="eyebrow">Official beat store</span>
+          <h2 id="store-title">License untamed beats on BeatStars</h2>
+          <p class="lead">Instant delivery with WAV and trackout stems, and licenses that cover streaming releases and live shows</p>
         </div>
-        <div class="cta-btn">
-          <span>Browse Beat Catalog</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </div>
-      </a>
+        <a class="btn btn-secondary" href="https://www.beatstars.com/gvrgv" target="_blank" rel="noopener noreferrer">
+          Browse beat catalog
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </section>
 
       <!-- Free sample pack -->
-      <section class="bento-card card-samplepack reveal" id="sample-pack" aria-labelledby="sample-pack-title">
-        <div>
-          <span class="tag-pill">Free Download</span>
-          <h2 id="sample-pack-title">Guitar Sample Pack Vol. 1</h2>
-          <p>5 royalty-free guitar loops for trap, R&amp;B, drill &amp; boom bap producers. Real guitar, recorded and produced by GVRGV — drop them in your DAW and cook.</p>
-          <div class="pack-features">
-            <span>5 guitar loops</span>
-            <span>WAV</span>
-            <span>BPM &amp; key in every file name</span>
-            <span>Royalty-free</span>
-          </div>
-          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.35rem;">Untamed · 87 BPM D#m &nbsp;—&nbsp; Neon Strings · 94 BPM Em &nbsp;—&nbsp; Green Spark · 100 BPM A#m &nbsp;—&nbsp; Midnight Fret · 114 BPM Gm &nbsp;—&nbsp; Sixth Nerve · 120 BPM Am</p>
+      <section class="card" id="sample-pack" aria-labelledby="sample-pack-title">
+        <span class="eyebrow">Free download</span>
+        <h2 id="sample-pack-title">Guitar Sample Pack Vol. 1</h2>
+        <p class="lead">5 royalty-free guitar loops for trap, R&amp;B, drill and boom bap producers. Real guitar, recorded and produced by GVRGV. Drop them in your DAW and cook.</p>
+        <p class="pack-specs mono"><span>5 loops</span><span>WAV</span><span>BPM and key in every file name</span><span>Royalty-free</span></p>
+
+        <ol class="tracks" aria-label="Loops in the pack">
+          <li><span class="n">01</span><span>Untamed</span><span class="bpm">87 BPM</span><span class="key">D#m</span></li>
+          <li><span class="n">02</span><span>Neon Strings</span><span class="bpm">94 BPM</span><span class="key">Em</span></li>
+          <li><span class="n">03</span><span>Green Spark</span><span class="bpm">100 BPM</span><span class="key">A#m</span></li>
+          <li><span class="n">04</span><span>Midnight Fret</span><span class="bpm">114 BPM</span><span class="key">Gm</span></li>
+          <li><span class="n">05</span><span>Sixth Nerve</span><span class="bpm">120 BPM</span><span class="key">Am</span></li>
+        </ol>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.beatstars.com/gvrgv/sound-kits/284009" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download free on BeatStars
+          </a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=qufoFMJ3o00" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            Watch the preview
+          </a>
         </div>
-        <div>
-          <div class="pack-actions">
-            <a class="cta-btn" href="https://www.beatstars.com/gvrgv/sound-kits/284009" target="_blank" rel="noopener noreferrer">
-              <span>Download free on BeatStars</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-            <a class="pack-watch" href="https://www.youtube.com/watch?v=qufoFMJ3o00" target="_blank" rel="noopener noreferrer">▶ Watch the preview</a>
-          </div>
-          <p class="pack-terms">Free for commercial use — just credit “prod. GVRGV” and tag @gvrgv00. No reselling or redistributing the samples, no Content ID registration.</p>
-        </div>
+        <p class="terms">Free for commercial use, just credit “prod. GVRGV” and tag @gvrgv00. No reselling or redistributing the samples, no Content ID registration.</p>
       </section>
 
-      <!-- 2. SoundCloud Card -->
-      <a href="https://soundcloud.com/gurgu90" target="_blank" rel="noopener noreferrer" class="bento-card card-social reveal">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.67 3.35-3.73 0-1.94-1.35-3.53-3.09-3.71-.34-2.55-2.34-4.51-4.78-4.51-1.91 0-3.56 1.18-4.24 2.82zm-2.18 1.56v6.57h1.14v-6.57H9.38zm-2.18 1.14v5.43h1.14v-5.43H7.2zm-2.18-.57v6h1.14v-6H5.02zm-2.18 1.71v4.29h1.14v-4.29H2.84zM.66 13.85v3.15H1.8v-3.15H.66z"/>
-              </svg>
-            </div>
-            <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+      <!-- Social links -->
+      <nav class="socials" aria-label="GVRGV on social media">
+        <a class="social" href="https://soundcloud.com/gurgu90" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.67 3.35-3.73 0-1.94-1.35-3.53-3.09-3.71-.34-2.55-2.34-4.51-4.78-4.51-1.91 0-3.56 1.18-4.24 2.82zm-2.18 1.56v6.57h1.14v-6.57H9.38zm-2.18 1.14v5.43h1.14v-5.43H7.2zm-2.18-.57v6h1.14v-6H5.02zm-2.18 1.71v4.29h1.14v-4.29H2.84zM.66 13.85v3.15H1.8v-3.15H.66z"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3>SoundCloud</h3>
-          <div class="handle">@gurgu90</div>
-        </div>
-        <p class="desc">Exclusive flips, bootlegs &amp; unreleased demos.</p>
-      </a>
+          <span class="handle">@gurgu90</span>
+          <p class="desc">Exclusive flips, bootlegs and unreleased demos</p>
+        </a>
 
-      <!-- 3. YouTube Card -->
-      <a href="https://www.youtube.com/@GVRGV00" target="_blank" rel="noopener noreferrer" class="bento-card card-social reveal">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </div>
-            <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+        <a class="social" href="https://www.youtube.com/@GVRGV00" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3>YouTube</h3>
-          <div class="handle">@GVRGV00</div>
-        </div>
-        <p class="desc">Full type beats, visualizers &amp; studio breakdowns.</p>
-      </a>
+          <span class="handle">@GVRGV00</span>
+          <p class="desc">Full type beats, visualizers and studio breakdowns</p>
+        </a>
 
-      <!-- 4. Instagram Card -->
-      <a href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer" class="bento-card card-social reveal">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </div>
-            <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+        <a class="social" href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3>Instagram</h3>
-          <div class="handle">@gvrgv00</div>
-        </div>
-        <p class="desc">DM for custom beats, collabs &amp; studio sessions.</p>
-      </a>
+          <span class="handle">@gvrgv00</span>
+          <p class="desc">DM for custom beats, collabs and studio sessions</p>
+        </a>
 
-      <!-- 5. TikTok Card -->
-      <a href="https://www.tiktok.com/@grgprod" target="_blank" rel="noopener noreferrer" class="bento-card card-social reveal">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </div>
-            <svg class="arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+        <a class="social" href="https://www.tiktok.com/@grgprod" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </div>
           <h3>TikTok</h3>
-          <div class="handle">@grgprod</div>
-        </div>
-        <p class="desc">Beat-making cookups, viral remixes &amp; previews.</p>
-      </a>
+          <span class="handle">@grgprod</span>
+          <p class="desc">Beat-making cookups, remixes and previews</p>
+        </a>
+      </nav>
 
-      <!-- 7. Custom production / contact -->
-      <section class="bento-card card-custom reveal" aria-labelledby="custom-title">
-        <span class="tag-pill">Custom Work</span>
+      <!-- Custom production -->
+      <section class="card" aria-labelledby="custom-title">
+        <span class="eyebrow">Custom work</span>
         <h2 id="custom-title">Need a beat made for you?</h2>
-        <p>Send me the vibe, a couple of reference tracks and what the song is for. I’ll tell you honestly if I’m the right producer for it before we talk numbers.</p>
-        <div class="custom-grid">
-          <div class="custom-item">
+        <p class="lead">Send me the vibe, a couple of reference tracks and what the song is for. I’ll tell you honestly if I’m the right producer for it before we talk numbers.</p>
+        <div class="services">
+          <div>
             <h3>Custom beats</h3>
-            <p>Built around your voice, flow and references — not a recycled loop from the catalog.</p>
+            <p>Built around your voice, flow and references, not a recycled loop from the catalog</p>
           </div>
-          <div class="custom-item">
-            <h3>Remixes &amp; flips</h3>
-            <p>Bootlegs, flips and reworks with the GVRGV sound, ready for socials or live sets.</p>
+          <div>
+            <h3>Remixes and flips</h3>
+            <p>Bootlegs, flips and reworks with the GVRGV sound, ready for socials or live sets</p>
           </div>
-          <div class="custom-item">
-            <h3>Stems &amp; licensing</h3>
-            <p>WAV + trackout stems and clear licensing options for releases and shows.</p>
+          <div>
+            <h3>Stems and licensing</h3>
+            <p>WAV and trackout stems with clear licensing for releases and shows</p>
           </div>
         </div>
-        <a class="cta-btn custom-cta" href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer">DM @gvrgv00 on Instagram ↗</a>
+        <a class="btn btn-primary" href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer">
+          DM @gvrgv00 on Instagram
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
       </section>
-    </section>
+
+    </div>
   </main>
 
   <footer>
-    <span>&copy; <span id="year"></span> GVRGV Production. All rights reserved.</span>
-    <span>Custom Inquiries &amp; Stems: <a href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer">@gvrgv00</a></span>
+    <span>© <span id="year">2026</span> GVRGV</span>
+    <span>Custom inquiries and stems: <a href="https://www.instagram.com/gvrgv00/" target="_blank" rel="noopener noreferrer">@gvrgv00</a></span>
   </footer>
 
   <script>
-    // Set current year automatically
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Subtle Scroll Reveal Animation using IntersectionObserver
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, index * 70);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -30px 0px'
-    });
-
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      revealElements.forEach(el => revealObserver.observe(el));
-    } else {
-      revealElements.forEach(el => el.classList.add('visible'));
-    }
-
-    // Interactive Neon Spotlight Follow Effect on Cards
-    const cards = document.querySelectorAll('.bento-card');
-    if (window.matchMedia('(pointer: fine)').matches) cards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
   </script>
 </body>
 </html>
