@@ -258,6 +258,10 @@
     .store { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 
     /* Sample pack */
+    .pack { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; }
+    .pack-body { grid-column: 1; grid-row: 1; min-width: 0; }
+    .pack-art { grid-column: 2; grid-row: 1; }
+    .pack-art img { display: block; width: 100%; height: auto; }
     .pack-specs { font-size: 13px; color: var(--text-2); margin-top: 16px; }
     .pack-specs span + span::before { content: "·"; margin: 0 8px; color: var(--text-3); }
 
@@ -371,6 +375,10 @@
       .player { padding: 16px; }
       .store { flex-direction: column; align-items: stretch; }
       .services { grid-template-columns: 1fr; }
+      .pack { grid-template-columns: 1fr; gap: 24px; }
+      .pack-art, .pack-body { grid-column: 1; }
+      .pack-art { grid-row: 1; width: 100%; max-width: 280px; margin: 0 auto; }
+      .pack-body { grid-row: 2; }
       .card > .btn, .card .actions .btn { width: 100%; }
     }
 
@@ -470,7 +478,11 @@
       </section>
 
       <!-- Free sample pack -->
-      <section class="card" id="sample-pack" aria-labelledby="sample-pack-title">
+      <section class="card pack" id="sample-pack" aria-labelledby="sample-pack-title">
+        <div class="pack-art">
+          <img src="guitar-sample-pack-vol1.webp" width="640" height="754" loading="lazy" decoding="async" alt="Guitar Sample Pack Vol. 1 by GVRGV, product box" />
+        </div>
+        <div class="pack-body">
         <span class="eyebrow">Free download</span>
         <h2 id="sample-pack-title">Guitar Sample Pack Vol. 1</h2>
         <p class="lead">5 royalty-free guitar loops for trap, R&amp;B, drill and boom bap producers. Real guitar, recorded and produced by GVRGV. Drop them in your DAW and cook.</p>
@@ -495,6 +507,7 @@
           </a>
         </div>
         <p class="terms">Free for commercial use, just credit “prod. GVRGV” and tag @gvrgv00. No reselling or redistributing the samples, no Content ID registration.</p>
+        </div>
       </section>
 
       <!-- Social links -->
@@ -628,12 +641,16 @@
       reduced.addEventListener('change', function () { reduced.matches ? stop() : start(); });
     })();
 
-    // Soft tilt on the service cards. Only with a mouse or trackpad and when
-    // the system does not ask for reduced motion. The library loads only then.
+    // Soft tilt on the service cards and the sample pack box. Only with a mouse
+    // or trackpad and when the system does not ask for reduced motion.
+    // The library loads only then.
     (function () {
       const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const cards = document.querySelectorAll('.service');
+      const groups = [
+        { els: document.querySelectorAll('.service'), opts: { max: 4, perspective: 1000, scale: 1, speed: 400, glare: false, gyroscope: false } },
+        { els: document.querySelectorAll('.pack-art'), opts: { max: 10, perspective: 1200, scale: 1.02, speed: 600, glare: false, gyroscope: false } }
+      ];
       let loading = null;
 
       function load() {
@@ -654,15 +671,17 @@
         const allowed = pointer.matches && !reduced.matches;
         if (allowed) {
           load().then(function () {
-            cards.forEach(function (card) {
-              if (!card.vanillaTilt) {
-                VanillaTilt.init(card, { max: 4, perspective: 1000, scale: 1, speed: 400, glare: false, gyroscope: false });
-              }
+            groups.forEach(function (g) {
+              g.els.forEach(function (el) {
+                if (!el.vanillaTilt) VanillaTilt.init(el, g.opts);
+              });
             });
           }).catch(function () {});
         } else {
-          cards.forEach(function (card) {
-            if (card.vanillaTilt) card.vanillaTilt.destroy();
+          groups.forEach(function (g) {
+            g.els.forEach(function (el) {
+              if (el.vanillaTilt) el.vanillaTilt.destroy();
+            });
           });
         }
       }
