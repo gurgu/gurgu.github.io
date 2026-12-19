@@ -291,11 +291,17 @@
     .services {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       margin: 32px 0;
-      border-top: 1px solid var(--line);
     }
-    .services div { padding: 20px 24px 0 0; }
-    .services div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+    .service {
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color 150ms var(--ease);
+    }
+    .service:hover { border-color: var(--line-strong); }
     .services h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
     .services p { font-size: 14px; color: var(--text-2); }
 
@@ -348,8 +354,6 @@
       .player { padding: 16px; }
       .store { flex-direction: column; align-items: stretch; }
       .services { grid-template-columns: 1fr; }
-      .services div, .services div + div { padding: 16px 0; border-left: 0; }
-      .services div + div { border-top: 1px solid var(--line); }
       .card > .btn, .card .actions .btn { width: 100%; }
     }
 
@@ -521,15 +525,15 @@
         <h2 id="custom-title">Need a beat made for you?</h2>
         <p class="lead">Send me the vibe, a couple of reference tracks and what the song is for. I’ll tell you honestly if I’m the right producer for it before we talk numbers.</p>
         <div class="services">
-          <div>
+          <div class="service">
             <h3>Custom beats</h3>
             <p>Built around your voice, flow and references, not a recycled loop from the catalog</p>
           </div>
-          <div>
+          <div class="service">
             <h3>Remixes and flips</h3>
             <p>Bootlegs, flips and reworks with the GVRGV sound, ready for socials or live sets</p>
           </div>
-          <div>
+          <div class="service">
             <h3>Stems and licensing</h3>
             <p>WAV and trackout stems with clear licensing for releases and shows</p>
           </div>
@@ -550,6 +554,50 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Soft tilt on the service cards. Only with a mouse or trackpad and when
+    // the system does not ask for reduced motion. The library loads only then.
+    (function () {
+      const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const cards = document.querySelectorAll('.service');
+      let loading = null;
+
+      function load() {
+        if (window.VanillaTilt) return Promise.resolve();
+        if (!loading) {
+          loading = new Promise(function (resolve, reject) {
+            const s = document.createElement('script');
+            s.src = 'vanilla-tilt.min.js';
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+        return loading;
+      }
+
+      function update() {
+        const allowed = pointer.matches && !reduced.matches;
+        if (allowed) {
+          load().then(function () {
+            cards.forEach(function (card) {
+              if (!card.vanillaTilt) {
+                VanillaTilt.init(card, { max: 4, perspective: 1000, scale: 1, speed: 400, glare: false, gyroscope: false });
+              }
+            });
+          }).catch(function () {});
+        } else {
+          cards.forEach(function (card) {
+            if (card.vanillaTilt) card.vanillaTilt.destroy();
+          });
+        }
+      }
+
+      update();
+      pointer.addEventListener('change', update);
+      reduced.addEventListener('change', update);
+    })();
   </script>
 </body>
 </html>
