@@ -137,6 +137,21 @@
       padding: 0 24px 64px;
     }
 
+    /* Hero band: full width, animated background behind it */
+    .hero-band { position: relative; overflow: hidden; isolation: isolate; background: var(--bg); }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 900ms var(--ease);
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-bg.is-ready { opacity: 0.45; }
+    .hero-band .hero { position: relative; max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
     /* Hero */
     .hero {
       display: grid;
@@ -347,6 +362,7 @@
 
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 48px; }
+      .hero-band .hero { padding-left: 24px; padding-right: 24px; }
       .hero-visual { order: -1; }
       .hero p { font-size: 16px; line-height: 24px; }
       .actions .btn { flex: 1 1 100%; }
@@ -358,6 +374,7 @@
     }
 
     @media (max-width: 480px) {
+      .hero-band .hero { padding-left: 16px; padding-right: 16px; }
       .nav { padding: 0 16px; }
       main { padding: 0 16px 48px; }
       footer { padding: 24px 16px 32px; }
@@ -391,9 +408,9 @@
     </div>
   </header>
 
-  <main id="main">
-
-    <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-band">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <section class="hero" id="main" aria-labelledby="hero-title">
       <div class="hero-text">
         <h1 id="hero-title">Untamed beats for artists who want a sound of their own</h1>
         <p>Beats, remixes and custom production by GVRGV. Listen below, license on BeatStars or DM for a beat made for you.</p>
@@ -412,6 +429,9 @@
         <img class="hero-logo" src="logo_GVRGV.webp" width="1200" height="1200" decoding="async" alt="GVRGV logo" />
       </div>
     </section>
+  </div>
+
+  <main>
 
     <div class="stack">
 
@@ -554,6 +574,57 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Animated background behind the hero (Vanta FOG, brand colours).
+    // Loads only when the system does not ask for reduced motion, and only
+    // after the page has finished loading, so it never delays the content.
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const el = document.getElementById('hero-bg');
+      let effect = null;
+      let loading = null;
+
+      function script(src) {
+        return new Promise(function (resolve, reject) {
+          const s = document.createElement('script');
+          s.src = src; s.onload = resolve; s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      function start() {
+        if (effect || reduced.matches) return;
+        loading = loading || script('vendor/three.min.js').then(function () { return script('vendor/vanta.fog.min.js'); });
+        loading.then(function () {
+          if (effect || reduced.matches) return;
+          effect = VANTA.FOG({
+            el: el,
+            mouseControls: false,
+            touchControls: false,
+            gyroControls: false,
+            minHeight: 200,
+            minWidth: 200,
+            highlightColor: 0x39ff14,
+            midtoneColor: 0x0d2a09,
+            lowlightColor: 0x141415,
+            baseColor: 0x141415,
+            blurFactor: 0.7,
+            speed: 0.6,
+            zoom: 0.8
+          });
+          el.classList.add('is-ready');
+        }).catch(function () {});
+      }
+
+      function stop() {
+        if (effect) { effect.destroy(); effect = null; }
+        el.classList.remove('is-ready');
+      }
+
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start);
+      reduced.addEventListener('change', function () { reduced.matches ? stop() : start(); });
+    })();
 
     // Soft tilt on the service cards. Only with a mouse or trackpad and when
     // the system does not ask for reduced motion. The library loads only then.
