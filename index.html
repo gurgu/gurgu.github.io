@@ -302,6 +302,9 @@
     .field input::placeholder { color: var(--text-3); }
     .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15); }
     .field input[aria-invalid="true"] { border-color: #ff5c5c; }
+    .optin { display: flex; gap: 10px; align-items: flex-start; margin: -4px 0 18px; font-size: 13px; color: var(--text-2); line-height: 1.5; cursor: pointer; max-width: 40rem; }
+    .optin input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); cursor: pointer; }
+    .optin a { text-decoration: underline; text-underline-offset: 3px; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .form-msg { margin-top: 14px; font-size: 14px; color: var(--text-2); min-height: 1.2em; }
     .form-msg.ok { color: var(--accent); }
@@ -532,6 +535,10 @@
             </label>
           </div>
           <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="optin">
+            <input name="promos" type="checkbox" />
+            <span>Send me news about new packs and beats (optional). Unsubscribe anytime: <a href="mailto:gvrgv00@gmail.com">gvrgv00@gmail.com</a></span>
+          </label>
           <div class="actions">
             <button class="btn btn-primary" type="submit">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
@@ -654,6 +661,7 @@
         var body = new URLSearchParams();
         body.append('entry.1433981252', name.value.trim());
         body.append('entry.1185633158', email.value.trim());
+        body.append('entry.1683480997', form.elements.promos.checked ? 'YES' : 'NO');
         var done = function () {
           btn.disabled = false;
           startDownload();
