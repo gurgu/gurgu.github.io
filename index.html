@@ -290,7 +290,7 @@
 
     /* Download form */
     .pack-form { margin-top: 24px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field-label { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
     .field input {
@@ -302,10 +302,6 @@
     .field input::placeholder { color: var(--text-3); }
     .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15); }
     .field input[aria-invalid="true"] { border-color: #ff5c5c; }
-    .consent { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; font-size: 13px; color: var(--text-2); line-height: 1.5; cursor: pointer; max-width: 40rem; }
-    .consent input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
-    .consent a { text-decoration: underline; text-underline-offset: 3px; }
-    .consent.invalid span { color: #ff8a8a; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .form-msg { margin-top: 14px; font-size: 14px; color: var(--text-2); min-height: 1.2em; }
     .form-msg.ok { color: var(--accent); }
@@ -536,10 +532,6 @@
             </label>
           </div>
           <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label class="consent">
-            <input name="consent" type="checkbox" required />
-            <span>I agree that GVRGV stores my name and email to send me the pack and occasional news about new packs and beats. Never shared, unsubscribe anytime by emailing <a href="mailto:gvrgv00@gmail.com">gvrgv00@gmail.com</a>.</span>
-          </label>
           <div class="actions">
             <button class="btn btn-primary" type="submit">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
@@ -642,7 +634,7 @@
       var msg = document.getElementById('pack-msg');
       var ZIP = 'https://github.com/gurgu/gurgu.github.io/releases/download/v1/GVRGV-Guitar-Sample-Pack-Vol1.zip';
       var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScJKaPS2IyXBFhJ4PKxp8qnm-VIZ_Ahhcr4MbaagQwsog5KdA/formResponse';
-      var name = form.elements.name, email = form.elements.email, consent = form.elements.consent;
+      var name = form.elements.name, email = form.elements.email;
       var btn = form.querySelector('button[type="submit"]');
       function startDownload() {
         var a = document.createElement('a');
@@ -650,15 +642,13 @@
         document.body.appendChild(a); a.click(); a.remove();
       }
       [name, email].forEach(function (el) { el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); }); });
-      consent.addEventListener('change', function () { consent.closest('.consent').classList.remove('invalid'); });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         msg.className = 'form-msg'; msg.textContent = '';
         var ok = true;
         if (!name.value.trim()) { name.setAttribute('aria-invalid', 'true'); ok = false; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { email.setAttribute('aria-invalid', 'true'); ok = false; }
-        if (!consent.checked) { consent.closest('.consent').classList.add('invalid'); ok = false; }
-        if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Fill in your name, a valid email and tick the box to download.'; return; }
+        if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Fill in your name and a valid email to download.'; return; }
         if (form.elements.website.value) return; // bot
         btn.disabled = true;
         var body = new URLSearchParams();
