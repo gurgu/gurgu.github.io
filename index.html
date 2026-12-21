@@ -284,31 +284,6 @@
     .terms a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; transition: color 150ms var(--ease); }
     .terms a:hover { color: var(--accent); }
 
-    /* Download form */
-    .pack-form { margin-top: 24px; }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field-label { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
-    .field input {
-      height: 48px; padding: 0 14px; border-radius: var(--r-btn);
-      background: var(--raised); color: var(--text); font: inherit; font-size: 15px;
-      border: 1px solid var(--line); outline: none;
-      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
-    }
-    .field input::placeholder { color: var(--text-3); }
-    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15); }
-    .field input[aria-invalid="true"] { border-color: #ff5c5c; }
-    .optin { display: flex; gap: 10px; align-items: flex-start; margin: -4px 0 18px; font-size: 13px; color: var(--text-2); line-height: 1.5; cursor: pointer; max-width: 40rem; }
-    .optin input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); cursor: pointer; }
-    .optin a { text-decoration: underline; text-underline-offset: 3px; }
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .form-msg { margin-top: 14px; font-size: 14px; color: var(--text-2); min-height: 1.2em; }
-    .form-msg.ok { color: var(--accent); }
-    .form-msg.err { color: #ff8a8a; }
-    .form-msg a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-    .pack-form button[disabled] { opacity: 0.6; cursor: wait; }
-    @media (max-width: 760px) { .field-row { grid-template-columns: 1fr; } }
-
     /* Social links */
     .socials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .social {
@@ -519,34 +494,16 @@
           <li><span class="n">05</span><span>Sixth Nerve</span><span class="bpm">120 BPM</span><span class="key">Am</span></li>
         </ol>
 
-        <form class="pack-form" id="pack-form" novalidate autocomplete="off">
-          <div class="field-row">
-            <label class="field">
-              <span class="field-label">Name</span>
-              <input name="name" type="text" autocomplete="name" maxlength="80" required placeholder="Your name or producer name" />
-            </label>
-            <label class="field">
-              <span class="field-label">Email</span>
-              <input name="email" type="email" autocomplete="email" maxlength="120" required placeholder="you@email.com" />
-            </label>
-          </div>
-          <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label class="optin">
-            <input name="promos" type="checkbox" />
-            <span>Send me news about new packs and beats (optional). Unsubscribe anytime: <a href="mailto:gvrgv00@gmail.com">gvrgv00@gmail.com</a></span>
-          </label>
-          <div class="actions">
-            <button class="btn btn-primary" type="submit">
-              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-              Download free (ZIP)
-            </button>
-            <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=qufoFMJ3o00" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
-              Watch the preview
-            </a>
-          </div>
-          <p class="form-msg" id="pack-msg" role="status" aria-live="polite"></p>
-        </form>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/gurgu/gurgu.github.io/releases/download/v1/GVRGV-Guitar-Sample-Pack-Vol1.zip" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download free (ZIP)
+          </a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=qufoFMJ3o00" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            Watch the preview
+          </a>
+        </div>
         <p class="terms">Free for commercial use, just credit “prod. GVRGV” and tag @gvrgv00. No reselling or redistributing the samples, no Content ID registration. Also available on <a href="https://www.beatstars.com/gvrgv/sound-kits/284009" target="_blank" rel="noopener noreferrer">BeatStars</a>.</p>
         </div>
       </section>
@@ -630,47 +587,6 @@
 
   <script>
 
-    // Sample pack: name + email go to the GVRGV Google Form, then the ZIP downloads
-    (function () {
-      var form = document.getElementById('pack-form');
-      if (!form) return;
-      var msg = document.getElementById('pack-msg');
-      var ZIP = 'https://github.com/gurgu/gurgu.github.io/releases/download/v1/GVRGV-Guitar-Sample-Pack-Vol1.zip';
-      var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScJKaPS2IyXBFhJ4PKxp8qnm-VIZ_Ahhcr4MbaagQwsog5KdA/formResponse';
-      var name = form.elements.name, email = form.elements.email;
-      var btn = form.querySelector('button[type="submit"]');
-      // Empty fields on every load or reload (also when the browser restores the page from cache)
-      function clearForm() { form.reset(); name.removeAttribute('aria-invalid'); email.removeAttribute('aria-invalid'); }
-      window.addEventListener('pageshow', clearForm);
-      function startDownload() {
-        var a = document.createElement('a');
-        a.href = ZIP; a.setAttribute('download', '');
-        document.body.appendChild(a); a.click(); a.remove();
-      }
-      [name, email].forEach(function (el) { el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); }); });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        msg.className = 'form-msg'; msg.textContent = '';
-        var ok = true;
-        if (!name.value.trim()) { name.setAttribute('aria-invalid', 'true'); ok = false; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { email.setAttribute('aria-invalid', 'true'); ok = false; }
-        if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Fill in your name and a valid email to download.'; return; }
-        if (form.elements.website.value) return; // bot
-        btn.disabled = true;
-        var body = new URLSearchParams();
-        body.append('entry.1433981252', name.value.trim());
-        body.append('entry.1185633158', email.value.trim());
-        body.append('entry.1683480997', form.elements.promos.checked ? 'YES' : 'NO');
-        var done = function () {
-          btn.disabled = false;
-          startDownload();
-          clearForm();
-          msg.className = 'form-msg ok';
-          msg.innerHTML = 'Thanks! Your download is starting. Not starting? <a href="' + ZIP + '" download>Click here</a>.';
-        };
-        fetch(GFORM, { method: 'POST', mode: 'no-cors', body: body }).then(done, done);
-      });
-    })();
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Animated background behind the hero (Vanta FOG, brand colours).
